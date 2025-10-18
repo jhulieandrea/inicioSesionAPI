@@ -1,35 +1,69 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+//Creado por Jhulie Borda
 
-function App() {
-  const [count, setCount] = useState(0)
+import { useState } from 'react';
+import './App.css';
+
+// Front simple que consume la API de autenticación
+export default function App() {
+  const [usuario, setUsuario] = useState('');
+  const [clave, setClave] = useState('');
+  const API_BASE = 'http://localhost:4000'; // backend corre en el puerto 4000
+
+  async function ingresar() {
+    try {
+      const resp = await fetch(`${API_BASE}/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ usuario, clave }),
+      });
+      const data = await resp.json();
+      if (resp.ok) alert(data.message);
+      else alert(data.error || 'Error en autenticación');
+    } catch (err) {
+      console.error(err);
+      alert('Error de conexión con la API');
+    }
+  }
+
+  async function registrar() {
+    try {
+      const resp = await fetch(`${API_BASE}/register`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ usuario, clave }),
+      });
+      const data = await resp.json();
+      if (resp.ok) alert(data.message);
+      else alert(data.error || 'Error en registro');
+    } catch (err) {
+      console.error(err);
+      alert('Error de conexión con la API');
+    }
+  }
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
-}
+    <main style={{ padding: 20 }}>
+      <h2>BIENVENIDO, PARA CONTINUAR DEBE INICIAR SESIÓN</h2>
 
-export default App
+      <input
+        placeholder="usuario"
+        value={usuario}
+        onChange={(e) => setUsuario(e.target.value)}
+      />
+
+      <input
+        placeholder="clave"
+        type="password"
+        value={clave}
+        onChange={(e) => setClave(e.target.value)}
+      />
+
+      <div style={{ marginTop: 10 }}>
+        <button onClick={ingresar}>Ingresar</button>
+        <button onClick={registrar} style={{ marginLeft: 8 }}>
+          Registrar
+        </button>
+      </div>
+    </main>
+  );
+}

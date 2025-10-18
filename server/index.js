@@ -1,3 +1,6 @@
+//Creado por Jhulie Borda
+
+
 // server/index.js
 // API simple para registro e inicio de sesión usando Express
 
